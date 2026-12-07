@@ -1,577 +1,222 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Better Prompt Formula — Free Reference Card | The Digital Hubs</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --navy:     #0F1B2D;
-    --navy-mid: #162236;
-    --navy-lt:  #1E3050;
-    --blue:     #1C6EF2;
-    --blue-lt:  #EEF4FF;
-    --blue-md:  #DDEAFF;
-    --ink:      #0F1B2D;
-    --mid:      #6B7A90;
-    --rule:     #D0D8E4;
-    --off:      #FAFBFC;
-    --white:    #FFFFFF;
-    --gold:     #B8881A;
-    --gold-lt:  #FFF8E8;
-    --red-lt:   #FEF0EF;
-    --red-mid:  #C0392B;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'Inter', system-ui, sans-serif;
-    background: var(--off);
-    color: var(--ink);
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* ── WRAPPER ── */
-  .page {
-    max-width: 700px;
-    margin: 40px auto;
-    background: var(--white);
-    box-shadow: 0 4px 32px rgba(15,27,45,.10);
-  }
-
-  @media (max-width: 740px) {
-    .page { margin: 0; box-shadow: none; }
-  }
-
-  /* ── HEADER ── */
-  .header {
-    background: var(--navy);
-    padding: 36px 44px 32px;
-    border-top: 5px solid var(--blue);
-  }
-
-  .brand {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 3px;
-    color: #4A7AAA;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-  }
-
-  .header h1 {
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--white);
-    line-height: 1.25;
-    margin-bottom: 10px;
-    letter-spacing: -0.5px;
-  }
-
-  .header p {
-    font-size: 13px;
-    color: #7AA3CC;
-    line-height: 1.6;
-    max-width: 520px;
-  }
-
-  /* ── CARD BODY ── */
-  .card-body {
-    padding: 36px 44px;
-  }
-
-  .intro {
-    font-size: 14px;
-    color: #3A4A60;
-    line-height: 1.7;
-    border-left: 3px solid var(--blue);
-    padding-left: 16px;
-    margin-bottom: 32px;
-  }
-
-  /* ── FORMULA TABLE ── */
-  .formula {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 36px;
-  }
-
-  .formula tr:nth-child(odd)  .formula-content { background: var(--blue-lt); }
-  .formula tr:nth-child(even) .formula-content { background: var(--white); }
-
-  .formula tr { border-bottom: 2px solid var(--white); }
-
-  .formula-letter {
-    width: 52px;
-    min-width: 52px;
-    background: var(--blue);
-    text-align: center;
-    vertical-align: top;
-    padding: 18px 0;
-  }
-
-  .formula-letter span {
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--white);
-    line-height: 1;
-    display: block;
-  }
-
-  .formula-content {
-    padding: 16px 20px;
-    vertical-align: top;
-  }
-
-  .formula-element {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--ink);
-    margin-bottom: 3px;
-  }
-
-  .formula-desc {
-    font-size: 12.5px;
-    color: #3A4A60;
-    line-height: 1.55;
-    margin-bottom: 6px;
-  }
-
-  .formula-example {
-    font-size: 11.5px;
-    color: var(--blue);
-    font-style: italic;
-    line-height: 1.5;
-  }
-
-  /* ── DIVIDER ── */
-  .divider {
-    border: none;
-    border-top: 1px solid var(--rule);
-    margin: 0 0 28px;
-  }
-
-  .section-title {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--blue);
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-
-  /* ── BEFORE / AFTER ── */
-  .compare {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px;
-    margin-bottom: 36px;
-  }
-
-  @media (max-width: 560px) {
-    .compare { grid-template-columns: 1fr; }
-  }
-
-  .compare-cell {
-    padding: 16px 18px;
-  }
-
-  .compare-cell.before { background: var(--red-lt); }
-  .compare-cell.after  { background: var(--blue-lt); }
-
-  .compare-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-  }
-
-  .compare-cell.before .compare-label { color: var(--red-mid); }
-  .compare-cell.after  .compare-label { color: var(--blue); }
-
-  .compare-text {
-    font-size: 12.5px;
-    line-height: 1.6;
-    color: var(--ink);
-  }
-
-  /* ── TIPS ── */
-  .tips {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    margin-bottom: 36px;
-  }
-
-  @media (max-width: 560px) {
-    .tips { grid-template-columns: 1fr; }
-  }
-
-  .tip {
-    display: flex;
-    gap: 12px;
-    padding: 16px 14px;
-    background: var(--blue-lt);
-    align-items: flex-start;
-  }
-
-  .tip:nth-child(2) { background: var(--white); border: 1px solid var(--rule); }
-
-  .tip-num {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--blue);
-    line-height: 1;
-    flex-shrink: 0;
-    padding-top: 2px;
-    opacity: .25;
-  }
-
-  
-
-  .tip-bold {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--ink);
-    margin-bottom: 4px;
-    line-height: 1.4;
-  }
-
-  .tip-detail {
-    font-size: 11.5px;
-    color: var(--mid);
-    line-height: 1.55;
-  }
-
-  /* ── BACK / OFFER SECTION ── */
-  .offer {
-    background: var(--navy);
-    padding: 52px 44px 48px;
-    border-top: 5px solid var(--blue);
-  }
-
-  .offer-eyebrow {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 3px;
-    color: #4A7AAA;
-    text-transform: uppercase;
-    text-align: center;
-    margin-bottom: 20px;
-  }
-
-  .offer h2 {
-    font-size: 30px;
-    font-weight: 700;
-    color: var(--white);
-    text-align: center;
-    line-height: 1.2;
-    letter-spacing: -0.5px;
-    margin-bottom: 10px;
-  }
-
-  .offer-sub {
-    font-size: 14px;
-    color: #7AA3CC;
-    text-align: center;
-    line-height: 1.6;
-    max-width: 480px;
-    margin: 0 auto 36px;
-  }
-
-  .offer-rule {
-    width: 48px;
-    border: none;
-    border-top: 2px solid var(--blue);
-    margin: 0 auto 36px;
-  }
-
-  /* Feature list */
-  .features {
-    list-style: none;
-    margin-bottom: 40px;
-  }
-
-  .features li {
-    display: flex;
-    gap: 14px;
-    padding: 13px 0;
-    border-bottom: 1px solid var(--navy-lt);
-    align-items: flex-start;
-  }
-
-  .features li:last-child { border-bottom: none; }
-
-  .feat-dash {
-    color: var(--blue);
-    font-weight: 700;
-    font-size: 16px;
-    flex-shrink: 0;
-    line-height: 1.5;
-  }
-
-  .feat-text {
-    font-size: 13.5px;
-    line-height: 1.6;
-    color: #C8D8EE;
-  }
-
-  .feat-text strong {
-    color: var(--white);
-    font-weight: 600;
-  }
-
-  /* CTA box */
-  .cta-box {
-    background: #07111E;
-    border: 1.5px solid var(--blue);
-    padding: 30px 32px;
-    text-align: center;
-  }
-
-  .cta-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-
-  .cta-copy {
-    font-size: 13px;
-    color: #7AA3CC;
-    line-height: 1.65;
-    margin-bottom: 20px;
-    max-width: 400px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .cta-url {
-    display: inline-block;
-    font-size: 15px;
-    font-weight: 600;
-    color: #5A9FF0;
-    text-decoration: none;
-    border-bottom: 1px solid rgba(90,159,240,.35);
-    padding-bottom: 2px;
-    transition: color .15s, border-color .15s;
-  }
-
-  .cta-url:hover, .cta-url:focus {
-    color: var(--white);
-    border-color: rgba(255,255,255,.4);
-    outline: none;
-  }
-
-  .offer-caption {
-    font-size: 11px;
-    color: #3A5A80;
-    text-align: center;
-    line-height: 1.6;
-    margin-top: 24px;
-    font-style: italic;
-  }
-
-  /* ── PRINT ── */
-  @media print {
-    body { background: white; }
-    .page { margin: 0; box-shadow: none; max-width: 100%; }
-    .offer { break-before: page; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081426">
+  <meta name="description" content="Get the free Better Prompt Formula reference card from THE DIGITAL HUBS and learn a practical structure for writing clearer, more useful AI prompts.">
+  <title>The Better Prompt Formula | THE DIGITAL HUBS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#071426;--bg2:#0b1c33;--panel:#10243e;--blue:#438cff;--blue2:#75b4ff;--text:#f4f7fc;--muted:#a9b8cc;--line:rgba(174,199,232,.16);--white:#fff;--ink:#12233a;--soft:#f4f7fb;--green:#39c69a}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .container{width:min(1120px,calc(100% - 40px));margin:auto}
+    .topbar{border-bottom:1px solid var(--line);background:rgba(7,20,38,.88);position:relative;z-index:2}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-family:Manrope,sans-serif;font-size:13px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
+    .brand span{color:var(--blue2)}
+    .nav-note{font-size:13px;color:var(--muted)}
+    .hero{position:relative;overflow:hidden;padding:88px 0 76px;background:radial-gradient(ellipse at 78% 12%,rgba(50,123,235,.22),transparent 38%),linear-gradient(135deg,#071426 0%,#0b1c33 58%,#0a1930 100%)}
+    .hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(117,180,255,.12);border-radius:50%;right:-140px;top:40px;box-shadow:0 0 0 48px rgba(117,180,255,.025),0 0 0 96px rgba(117,180,255,.02);pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#a9ceff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700;margin-bottom:22px}
+    .eyebrow:before{content:"";width:25px;height:2px;background:var(--blue)}
+    h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.15}
+    h1{font-size:clamp(42px,6vw,68px);letter-spacing:-2.5px;max-width:700px;margin-bottom:22px}
+    h1 em{font-style:normal;color:var(--blue2)}
+    .hero-copy{font-size:17px;color:#bac9dc;max-width:610px;margin-bottom:30px}
+    .actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:9px;text-decoration:none;font-weight:700;font-size:14px;transition:.2s ease}
+    .btn-primary{background:linear-gradient(135deg,#347df0,#559fff);color:white;box-shadow:0 10px 30px rgba(49,119,235,.25)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(49,119,235,.35)}
+    .btn-quiet{border:1px solid var(--line);color:#d9e5f4}
+    .btn-quiet:hover{border-color:var(--blue2);background:rgba(255,255,255,.04)}
+    .microcopy{font-size:12px;color:#8196b1;margin-top:15px}
+    .preview-wrap{position:relative}
+    .preview-glow{position:absolute;inset:12% 4%;background:rgba(47,123,240,.25);filter:blur(55px);border-radius:50%}
+    .preview{position:relative;background:#fff;color:var(--ink);border-radius:16px;padding:28px;box-shadow:0 28px 80px rgba(0,0,0,.35);transform:rotate(2deg);border:1px solid rgba(255,255,255,.55)}
+    .preview-top{background:#0e2038;color:white;padding:22px;border-radius:10px;margin-bottom:18px;border-top:3px solid var(--blue)}
+    .preview-brand{font-size:9px;letter-spacing:2px;color:#8dbbfa;font-weight:700;margin-bottom:9px}
+    .preview h2{font-size:24px;margin-bottom:7px}
+    .preview-top p{font-size:10px;color:#b7c9df}
+    .preview-row{display:grid;grid-template-columns:32px 1fr;gap:11px;align-items:start;padding:10px 0;border-bottom:1px solid #e9eef5}
+    .preview-row:last-child{border:0}
+    .letter{width:30px;height:30px;border-radius:7px;background:#347df0;color:white;display:grid;place-items:center;font-weight:800;font-size:14px}
+    .preview-row strong{display:block;font-size:11px;margin-bottom:2px}
+    .preview-row small{font-size:9px;color:#64758b;line-height:1.4;display:block}
+    .preview-tag{position:absolute;right:-15px;bottom:24px;background:#dff8ef;color:#12694e;border:1px solid #b8ead8;border-radius:30px;padding:8px 13px;font-size:11px;font-weight:700;box-shadow:0 8px 22px #07142622}
+    .trust-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#09192d}
+    .trust-items{display:flex;justify-content:center;gap:44px;flex-wrap:wrap;padding:19px 0;color:#b3c3d8;font-size:12px}
+    .trust-items span:before{content:"✓";color:var(--green);font-weight:800;margin-right:8px}
+    .section{padding:82px 0}
+    .section-light{background:var(--soft);color:var(--ink)}
+    .section-heading{text-align:center;max-width:700px;margin:0 auto 42px}
+    .kicker{color:#347df0;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+    h2.section-title{font-size:clamp(30px,4vw,43px);letter-spacing:-1.2px;margin-bottom:13px}
+    .section-heading p{color:#64758b;font-size:15px}
+    .formula-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .formula-card{display:grid;grid-template-columns:54px 1fr;gap:16px;padding:22px;background:white;border:1px solid #e4eaf2;border-radius:12px;box-shadow:0 5px 18px rgba(21,46,79,.035)}
+    .formula-letter{width:48px;height:48px;display:grid;place-items:center;border-radius:10px;background:#eaf2ff;color:#236bd7;font:800 23px Manrope,sans-serif}
+    .formula-card h3{font-size:16px;margin:2px 0 5px}
+    .formula-card p{font-size:13px;color:#63738a}
+    .example{display:block;margin-top:8px;color:#347df0!important;font-size:12px!important;font-style:italic}
+    .demo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+    .demo-card{padding:25px;border-radius:12px}
+    .demo-before{background:#fff0ef;border:1px solid #f6d8d5}
+    .demo-after{background:#eaf2ff;border:1px solid #d5e4ff}
+    .demo-label{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}
+    .demo-before .demo-label{color:#bd5147}.demo-after .demo-label{color:#246ed8}
+    .demo-card p:last-child{font-size:14px;color:#24364d}
+    .tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .tip-card{padding:24px;border:1px solid #e4eaf2;border-radius:12px;background:white}
+    .tip-number{font:800 28px Manrope,sans-serif;color:#b7d1fa;margin-bottom:12px}
+    .tip-card h3{font-size:16px;margin-bottom:8px}
+    .tip-card p{font-size:13px;color:#687990}
+    .offer{padding:82px 0;background:radial-gradient(ellipse at 50% 0%,rgba(48,119,230,.18),transparent 50%),#08172a}
+    .offer-box{max-width:850px;margin:auto;border:1px solid rgba(117,180,255,.24);border-radius:18px;padding:48px;background:linear-gradient(145deg,rgba(19,43,72,.94),rgba(10,27,48,.96));box-shadow:0 24px 70px rgba(0,0,0,.2)}
+    .offer .section-heading{margin-bottom:30px}
+    .offer h2{font-size:clamp(32px,4vw,45px);margin-bottom:14px}
+    .offer .section-heading p{color:#afc0d5}
+    .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 28px;margin:30px 0 34px}
+    .feature{display:flex;gap:11px;color:#d6e2f1;font-size:13px}
+    .check{color:#64b7ff;font-weight:800}
+    .offer-cta{text-align:center;padding:28px;border-radius:12px;background:#061225;border:1px solid rgba(76,145,255,.5)}
+    .offer-cta p{font-size:13px;color:#aebfd4;margin-bottom:17px}
+    .offer-cta .btn{min-width:220px}
+    .fineprint{font-size:11px;color:#7890ad;text-align:center;margin-top:20px}
+    footer{padding:26px 0;border-top:1px solid var(--line);color:#8194ad;font-size:12px}
+    .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    @media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:48px}.preview-wrap{max-width:440px;margin:0 auto;width:100%}.hero{padding:65px 0}.formula-grid{grid-template-columns:1fr}.tips-grid{grid-template-columns:1fr}.offer-box{padding:34px 24px}}
+    @media(max-width:560px){.container{width:min(100% - 30px,1120px)}.nav{min-height:65px}.nav-note{display:none}h1{font-size:43px;letter-spacing:-1.6px}.hero-copy{font-size:15px}.actions{align-items:stretch;flex-direction:column}.btn{width:100%}.trust-items{gap:12px 22px;justify-content:flex-start}.section{padding:62px 0}.demo{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}.preview{padding:17px}.preview-top{padding:17px}.preview h2{font-size:21px}.offer{padding:62px 0}.offer-box{padding:28px 18px}.footer-inner{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
 </head>
 <body>
-
-<main class="page">
-
-  <!-- ══ PAGE 1: REFERENCE CARD ══════════════════════════════════════════ -->
-
-  <header class="header">
-    <p class="brand">The Digital Hubs</p>
-    <h1>The Better Prompt Formula</h1>
-    <p>A free quick-reference card from the ChatGPT Business Cheat Sheet &amp; Prompt Playbook — the complete AI reference guide for freelancers, entrepreneurs, and content creators.</p>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="The Digital Hubs home">THE <span>DIGITAL</span> HUBS</a>
+      <div class="nav-note">Practical resources for smarter work with AI</div>
+    </div>
   </header>
 
-  <div class="card-body">
-
-    <p class="intro">
-      The quality of what you get from ChatGPT depends almost entirely on the quality of what you ask. This formula gives you a simple, reusable structure for writing prompts that produce useful, specific results — consistently.
-    </p>
-
-    <!-- Formula table -->
-    <table class="formula" aria-label="The Better Prompt Formula">
-      <tbody>
-        <tr>
-          <td class="formula-letter"><span>R</span></td>
-          <td class="formula-content">
-            <p class="formula-element">Role</p>
-            <p class="formula-desc">Tell ChatGPT what expertise or perspective to adopt. This shapes the tone, vocabulary, and angle of every response.</p>
-            <p class="formula-example">e.g. "Act as an experienced freelance copywriter specialising in B2B service businesses."</p>
-          </td>
-        </tr>
-        <tr>
-          <td class="formula-letter"><span>T</span></td>
-          <td class="formula-content">
-            <p class="formula-element">Task</p>
-            <p class="formula-desc">State precisely what you want it to do. Use specific action verbs: write, compare, summarise, draft, rewrite, analyse.</p>
-            <p class="formula-example">e.g. "Write three subject line options for a cold outreach email."</p>
-          </td>
-        </tr>
-        <tr>
-          <td class="formula-letter"><span>C</span></td>
-          <td class="formula-content">
-            <p class="formula-element">Context</p>
-            <p class="formula-desc">Provide the background it needs — about your business, the situation, or the materials you're working with.</p>
-            <p class="formula-example">e.g. "My business offers virtual bookkeeping to freelance designers with 1–5 clients."</p>
-          </td>
-        </tr>
-        <tr>
-          <td class="formula-letter"><span>A</span></td>
-          <td class="formula-content">
-            <p class="formula-element">Audience</p>
-            <p class="formula-desc">Describe who will read or use the output. Role, industry, and knowledge level all help shape the response.</p>
-            <p class="formula-example">e.g. "The audience is a solo designer with no accounting background."</p>
-          </td>
-        </tr>
-        <tr>
-          <td class="formula-letter"><span>R</span></td>
-          <td class="formula-content">
-            <p class="formula-element">Requirements</p>
-            <p class="formula-desc">Set constraints: tone, format, word count, language level, things to include or avoid.</p>
-            <p class="formula-example">e.g. "Plain language. No jargon. Keep each subject line under 8 words."</p>
-          </td>
-        </tr>
-        <tr>
-          <td class="formula-letter"><span>E</span></td>
-          <td class="formula-content">
-            <p class="formula-element">Examples</p>
-            <p class="formula-desc">When relevant, show what a good result looks like. Even one example significantly improves output quality.</p>
-            <p class="formula-example">e.g. "I liked this style: 'Your books, sorted. No spreadsheets needed.'"</p>
-          </td>
-        </tr>
-        <tr>
-          <td class="formula-letter"><span>R</span></td>
-          <td class="formula-content">
-            <p class="formula-element">Review</p>
-            <p class="formula-desc">After receiving the response, check it carefully and ask for targeted improvements where needed.</p>
-            <p class="formula-example">e.g. "Please revise this to be more conversational and under 150 words."</p>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <!-- Before / After -->
-    <hr class="divider">
-    <p class="section-title">See it in action</p>
-
-    <div class="compare">
-      <div class="compare-cell before">
-        <p class="compare-label">Before — vague</p>
-        <p class="compare-text">Write me an email about my service.</p>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">A free practical AI resource</div>
+          <h1>Write better prompts.<br><em>Get better results.</em></h1>
+          <p class="hero-copy">Meet the Better Prompt Formula — a simple, reusable framework to help you give AI clearer instructions and get more useful responses for your work and business.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#get-playbook">Explore the full playbook <span aria-hidden="true">→</span></a>
+            <a class="btn btn-quiet" href="#formula">Learn the formula</a>
+          </div>
+          <p class="microcopy">A free reference card from THE DIGITAL HUBS.</p>
+        </div>
+        <div class="preview-wrap" aria-label="Preview of the Better Prompt Formula reference card">
+          <div class="preview-glow"></div>
+          <div class="preview">
+            <div class="preview-top">
+              <div class="preview-brand">THE DIGITAL HUBS · QUICK REFERENCE</div>
+              <h2>The Better Prompt Formula</h2>
+              <p>A practical structure for clearer, more useful AI prompts.</p>
+            </div>
+            <div class="preview-row"><span class="letter">R</span><div><strong>Role</strong><small>Set the expertise or perspective AI should adopt.</small></div></div>
+            <div class="preview-row"><span class="letter">T</span><div><strong>Task</strong><small>State exactly what you want it to do.</small></div></div>
+            <div class="preview-row"><span class="letter">C</span><div><strong>Context</strong><small>Share the background and relevant details.</small></div></div>
+            <div class="preview-row"><span class="letter">A</span><div><strong>Audience</strong><small>Explain who the output is for.</small></div></div>
+            <div class="preview-row"><span class="letter">R</span><div><strong>Requirements</strong><small>Define tone, format and constraints.</small></div></div>
+            <div class="preview-row"><span class="letter">E</span><div><strong>Examples</strong><small>Show what a good result looks like.</small></div></div>
+            <div class="preview-row"><span class="letter">R</span><div><strong>Review</strong><small>Check, refine and improve the response.</small></div></div>
+          </div>
+          <div class="preview-tag">7-part framework ✓</div>
+        </div>
       </div>
-      <div class="compare-cell after">
-        <p class="compare-label">After — structured</p>
-        <p class="compare-text">Act as a professional copywriter. Write a 150-word introduction email for [Business Name], a [Business Type] that helps [Target Customer] with [Core Service]. Addressed to [Recipient Type]. Tone: warm and professional. End with one clear call to action: [Desired Next Step].</p>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-items">
+        <span>Clear framework</span><span>Practical examples</span><span>Made for everyday work</span>
       </div>
     </div>
 
-    <!-- Three tips -->
-    <hr class="divider">
-    <p class="section-title">3 things to know</p>
+    <section class="section section-light" id="formula">
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">The framework</div>
+          <h2 class="section-title">A simple formula for stronger prompts</h2>
+          <p>Use these seven elements to give an AI assistant the direction it needs. You can use all seven for complex tasks or choose only the elements your task requires.</p>
+        </div>
+        <div class="formula-grid">
+          <article class="formula-card"><div class="formula-letter">R</div><div><h3>Role</h3><p>Tell ChatGPT what expertise or perspective to adopt. This shapes the tone, vocabulary and angle of the response.</p><span class="example">Example: “Act as an experienced freelance copywriter specialising in B2B service businesses.”</span></div></article>
+          <article class="formula-card"><div class="formula-letter">T</div><div><h3>Task</h3><p>State precisely what you want it to do. Use clear action verbs such as write, compare, summarise, draft or analyse.</p><span class="example">Example: “Write three subject line options for a cold outreach email.”</span></div></article>
+          <article class="formula-card"><div class="formula-letter">C</div><div><h3>Context</h3><p>Provide the background it needs about your business, situation or the materials you're working with.</p><span class="example">Example: “My business offers virtual bookkeeping to freelance designers with 1–5 clients.”</span></div></article>
+          <article class="formula-card"><div class="formula-letter">A</div><div><h3>Audience</h3><p>Describe who will read or use the output. Their role, industry and knowledge level help shape the response.</p><span class="example">Example: “The audience is a solo designer with no accounting background.”</span></div></article>
+          <article class="formula-card"><div class="formula-letter">R</div><div><h3>Requirements</h3><p>Set constraints such as tone, format, word count, language level and anything to include or avoid.</p><span class="example">Example: “Use plain language, avoid jargon and keep each subject line under 8 words.”</span></div></article>
+          <article class="formula-card"><div class="formula-letter">E</div><div><h3>Examples</h3><p>When relevant, show what a good result looks like. Even one example can make your expectations clearer.</p><span class="example">Example: “I like this style: ‘Your books, sorted. No spreadsheets needed.’”</span></div></article>
+          <article class="formula-card"><div class="formula-letter">R</div><div><h3>Review</h3><p>Check the response and ask for targeted improvements. Treat the first answer as a starting point, not always the final version.</p><span class="example">Example: “Make this more conversational and keep it under 150 words.”</span></div></article>
+        </div>
 
-    <div class="tips">
-      <div class="tip">
-        <span class="tip-num">1</span>
-        <div class="tip-content">
-          <p class="tip-bold">Not every element is required.</p>
-          <p class="tip-detail">Short tasks may need only Role + Task. Complex tasks benefit from all seven.</p>
+        <div class="demo">
+          <article class="demo-card demo-before"><div class="demo-label">Before · vague prompt</div><p>“Write me an email about my service.”</p></article>
+          <article class="demo-card demo-after"><div class="demo-label">After · structured prompt</div><p>“Act as a professional copywriter. Write a 150-word introduction email for [Business Name], a [Business Type] that helps [Target Customer] with [Core Service]. Address it to [Recipient Type]. Use a warm, professional tone and end with one clear call to action: [Desired Next Step].”</p></article>
         </div>
       </div>
-      <div class="tip">
-        <span class="tip-num">2</span>
-        <div class="tip-content">
-          <p class="tip-bold">Always replace [placeholders].</p>
-          <p class="tip-detail">A prompt with unfilled brackets produces a generic response. Fill every one with your real details.</p>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">Use it effectively</div>
+          <h2 class="section-title">Three things to remember</h2>
+          <p>A good prompt is specific, relevant and reviewed before you put the result to use.</p>
+        </div>
+        <div class="tips-grid">
+          <article class="tip-card"><div class="tip-number">01</div><h3>Not every element is required</h3><p>Short tasks may need only Role and Task. More complex work can benefit from all seven elements.</p></article>
+          <article class="tip-card"><div class="tip-number">02</div><h3>Replace every placeholder</h3><p>Fill in bracketed details with your real information. Unfilled placeholders can lead to generic results.</p></article>
+          <article class="tip-card"><div class="tip-number">03</div><h3>Review before you use</h3><p>AI can make mistakes. Fact-check claims, protect sensitive information and edit before publishing or sending.</p></article>
         </div>
       </div>
-      <div class="tip">
-        <span class="tip-num">3</span>
-        <div class="tip-content">
-          <p class="tip-bold">Review before you use.</p>
-          <p class="tip-detail">AI output can contain errors. Fact-check claims, confirm tone, and edit before publishing or sending.</p>
+    </section>
+
+    <section class="offer" id="get-playbook">
+      <div class="container">
+        <div class="offer-box">
+          <div class="section-heading">
+            <div class="kicker">Take the next step</div>
+            <h2>Ready for the complete AI playbook?</h2>
+            <p>This reference card is one part of a practical business AI guide created for freelancers, entrepreneurs, content creators and virtual assistants.</p>
+          </div>
+          <div class="feature-grid">
+            <div class="feature"><span class="check">✓</span><span><strong>30 copy-ready prompts</strong> across 10 business categories.</span></div>
+            <div class="feature"><span class="check">✓</span><span><strong>5 complete workflows</strong> for real business tasks.</span></div>
+            <div class="feature"><span class="check">✓</span><span><strong>6 printable cheat sheets</strong> including communication and AI safety references.</span></div>
+            <div class="feature"><span class="check">✓</span><span><strong>7 worksheets and templates</strong> to build repeatable processes.</span></div>
+            <div class="feature"><span class="check">✓</span><span><strong>A 7-Day Challenge</strong> with one focused action each day.</span></div>
+            <div class="feature"><span class="check">✓</span><span><strong>Responsible AI guidance</strong> on verification and protecting information.</span></div>
+          </div>
+          <div class="offer-cta">
+            <p>Explore the complete ChatGPT Business Cheat Sheet &amp; Prompt Playbook.</p>
+            <!-- Replace the href and visible label below with the user's confirmed product URL. -->
+            <a class="btn btn-primary" href="PASTE-ORIGINAL-PRODUCT-LINK-HERE" target="_blank" rel="noopener noreferrer">Get the complete playbook <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="fineprint">A practical reference guide — no income guarantees or fabricated testimonials.</p>
         </div>
       </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand">THE <span>DIGITAL</span> HUBS</div>
+      <div>Discover · Create · Enhance · Grow</div>
+      <div>© <span id="year">2026</span> THE DIGITAL HUBS</div>
     </div>
-
-  </div><!-- /card-body -->
-
-
-  <!-- ══ PAGE 2: OFFER ════════════════════════════════════════════════════ -->
-
-  <section class="offer">
-
-    <p class="offer-eyebrow">Free resource from The Digital Hubs</p>
-
-    <h2>Want the full playbook?</h2>
-
-    <p class="offer-sub">
-      This card is one page from a complete business AI reference guide — built for freelancers, entrepreneurs, content creators, and virtual assistants.
-    </p>
-
-    <hr class="offer-rule">
-
-    <ul class="features" aria-label="What's included in the full playbook">
-      <li>
-        <span class="feat-dash">—</span>
-        <span class="feat-text"><strong>30 copy-ready prompts</strong> across 10 business categories — emails, content, client management, planning, digital products, and more.</span>
-      </li>
-      <li>
-        <span class="feat-dash">—</span>
-        <span class="feat-text"><strong>5 complete workflows</strong> that chain prompts together to complete real business tasks, start to finish.</span>
-      </li>
-      <li>
-        <span class="feat-dash">—</span>
-        <span class="feat-text"><strong>6 printable cheat sheets</strong> including this formula, communication guides, content references, and an AI safety checklist.</span>
-      </li>
-      <li>
-        <span class="feat-dash">—</span>
-        <span class="feat-text"><strong>7 worksheets &amp; templates</strong> to document your processes, track prompt results, and build repeatable systems.</span>
-      </li>
-      <li>
-        <span class="feat-dash">—</span>
-        <span class="feat-text"><strong>The 7-Day Challenge</strong> — one focused action per day to build lasting AI work habits.</span>
-      </li>
-      <li>
-        <span class="feat-dash">—</span>
-        <span class="feat-text"><strong>Responsible AI guidance</strong> — what to verify, what to protect, and when to get professional review.</span>
-      </li>
-    </ul>
-
-    <div class="cta-box">
-      <p class="cta-label">Get the full playbook</p>
-      <p class="cta-copy">Download the complete guide — 30 prompts, 5 workflows, 6 cheat sheets, 7 worksheets, and a 7-day challenge. Instant download.</p>
-      <a href="YOUR-WEBSITE-URL-HERE" class="cta-url">your-website.com/playbook</a>
-    </div>
-
-    <p class="offer-caption">
-      No income guarantees, invented testimonials, or fabricated statistics.<br>
-      A practical reference guide for professionals who want to use AI more effectively.
-    </p>
-
-  </section>
-
-</main>
-
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
